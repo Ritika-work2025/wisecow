@@ -2,7 +2,14 @@
 
 Wisecow is a small web server. Each time you open the page, a cow shows a random quote.
 
-The original app is by [nyrahul](https://github.com/nyrahul/wisecow). In this repository I added a Dockerfile, Kubernetes files with HTTPS, a CI/CD pipeline and two health check scripts.
+The original app is by [nyrahul](https://github.com/nyrahul/wisecow). In this repository I added:
+
+- a Dockerfile
+- Kubernetes files with HTTPS
+- a CI/CD pipeline
+- two health scripts:
+  1. **System health script:** checks CPU, memory, disk and processes.
+  2. **Application health script:** checks if the app is up or down.
 
 ![Wisecow in the browser](screenshots/app.png)
 
@@ -82,9 +89,13 @@ The cluster is on my laptop, so GitHub cannot reach it directly. The deploy job 
 
 ![Pipeline runs passed](screenshots/cicd.png)
 
-## Health check scripts
+## Health scripts
 
-### System health
+These are two separate scripts. They are not part of the CI/CD pipeline. You run them by hand.
+
+### 1. System health script
+
+File: `scripts/system_health.sh`
 
 It prints `OK` or `ALERT` for CPU, memory, disk and number of processes, and saves the result in `system_health.log`. The limits are 80% for CPU, memory and disk, and 300 for processes.
 
@@ -102,7 +113,9 @@ docker run --rm -e PROC_LIMIT=0 -v "$PWD/scripts:/scripts" ubuntu:22.04 bash /sc
 
 ![System health script with an alert](screenshots/system-health.png)
 
-### Application health
+### 2. Application health script
+
+File: `scripts/app_health.sh`
 
 It reads the HTTP status code. 200 to 399 means `UP`. Anything else, or no answer, means `DOWN`.
 
