@@ -27,3 +27,17 @@ jobs:
           tags: |
             ghcr.io/ritika-work2025/wisecow:latest
             ghcr.io/ritika-work2025/wisecow:${{ github.sha }}
+
+  deploy:
+    needs: build
+    runs-on: self-hosted
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl config use-context docker-desktop
+          kubectl apply -f k8s/
+          kubectl set image deployment/wisecow wisecow=ghcr.io/ritika-work2025/wisecow:${{ github.sha }}
+          kubectl rollout status deployment/wisecow --timeout=180s

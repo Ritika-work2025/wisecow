@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: wisecow
-          image: wisecow:latest
+          image: ghcr.io/ritika-work2025/wisecow:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4499
